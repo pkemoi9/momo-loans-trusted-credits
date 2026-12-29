@@ -1,44 +1,15 @@
 {
-  "name": "momo-loans-credit-za",
-  "private": true,
+  "name": "momo-loans-sa",
   "version": "1.0.0",
-  "type": "module",
-  "engines": {
-    "node": ">=20.0.0"
-  },
+  "description": "MoMo Loans South Africa application with Telegram webhook workflow and full multi-language support",
+  "main": "server.js",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build && tsc --noEmit",
-    "start": "node server.js",
-    "typecheck": "tsc --noEmit"
+    "start": "node server.js"
   },
   "dependencies": {
-    "@radix-ui/react-dialog": "^1.1.6",
-    "@radix-ui/react-label": "^2.1.2",
-    "@radix-ui/react-select": "^2.1.6",
-    "@radix-ui/react-separator": "^1.1.2",
-    "@radix-ui/react-slider": "^1.2.3",
-    "@radix-ui/react-slot": "^1.1.2",
-    "@supabase/supabase-js": "^2.49.4",
-    "@tanstack/react-query": "^5.71.0",
-    "@tanstack/react-router": "^1.114.0",
-    "@tanstack/react-start": "^1.114.0",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "lucide-react": "^0.479.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "sonner": "^2.0.3",
-    "tailwind-merge": "^3.0.2",
-    "zod": "^3.24.2"
+    "express": "^4.19.2"
   },
-  "devDependencies": {
-    "@types/node": "^22.14.0",
-    "@types/react": "^19.0.10",
-    "@types/react-dom": "^19.0.4",
-    "@vitejs/plugin-react": "^4.3.4",
-    "tailwindcss": "^4.1.4",
-    "typescript": "^5.8.2",
-    "vite": "^6.2.4"
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
